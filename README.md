@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Curio Letter 📧
 
-## Getting Started
+A modern newsletter application built with Next.js that sends users daily interesting facts and knowledge based on their specified interests.
 
-First, run the development server:
+## Features ✨
 
+- **Interest Selection**: Interactive UI for users to choose their learning topics
+- **Email Integration**: Welcome emails and newsletter functionality using Resend
+- **Subscription Management**: Dashboard for users to manage their subscriptions
+
+## Tech Stack 🛠️
+
+- **Framework**: Next.js 15 with App Router
+- **Styling**: Tailwind CSS v4
+- **UI Components**: Heroicons
+- **Form Handling**: React Hook Form with Zod validation
+- **Email Service**: Resend
+- **Language**: TypeScript
+
+## Getting Started 🚀
+
+### Prerequisites
+
+- Node.js 18+ installed
+- npm or yarn package manager
+- Resend account for email functionality
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd curio-letter
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Edit `.env.local` with your configuration:
+```env
+RESEND_API_KEY=your_resend_api_key_here
+FROM_EMAIL=noreply@yourdomain.com
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
 
-## Learn More
+5. Run the development server:
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Email Setup 📬
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Resend Configuration
 
-## Deploy on Vercel
+1. Sign up for a [Resend account](https://resend.com)
+2. Verify your domain or use their testing domain
+3. Get your API key from the dashboard
+4. Add the API key to your `.env.local` file
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Email Features
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Welcome Email**: Sent automatically when users subscribe
+- **Newsletter**: Daily facts based on user interests
+- **Unsubscribe Confirmation**: Sent when users unsubscribe
+
+## Project Structure 📁
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   ├── subscribe/       # Subscription API endpoints
+│   │   └── unsubscribe/     # Unsubscribe API endpoints
+│   ├── dashboard/           # User dashboard page
+│   └── page.tsx            # Main landing page
+├── components/
+│   ├── hero.tsx            # Hero section component
+│   ├── features.tsx        # Features showcase
+│   └── newsletter-signup.tsx # Subscription form
+└── lib/
+    ├── email-service.ts    # Email service integration
+    └── utils.ts           # Utility functions
+```
+
+## Available Interest Categories 🎯
+
+- Science & Technology 🔬
+- History & Culture 📚
+- Space & Exploration 🚀
+- World Knowledge 🌍
+- Innovation & Ideas 💡
+- Learning & Education 🎓
+- Arts & Creativity 🎨
+- Nature & Environment 🌱
+
+## API Endpoints 🔌
+
+### POST /api/subscribe
+Subscribe a new user to the newsletter.
+
+**Request Body:**
+```json
+{
+  "email": "user@example.com",
+  "firstName": "John",
+  "lastName": "Doe",
+  "interests": ["science", "space", "technology"]
+}
+```
+
+### GET /api/subscribe?email=user@example.com
+Get subscription details for a specific email.
+
+### POST /api/unsubscribe
+Unsubscribe a user from the newsletter.
+
+**Request Body:**
+```json
+{
+  "email": "user@example.com"
+}
+```
+
+Built with ❤️ using Next.js, Tailwind CSS, and Heroicons.
