@@ -130,7 +130,7 @@ subscriberSchema.pre('save', function(next) {
 });
 
 // Static method to validate input before creating
-subscriberSchema.statics.validateInput = function(data: any) {
+subscriberSchema.statics.validateInput = function(data: ISubscriber) {
   return createSubscriberSchema.safeParse(data);
 };
 

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import connectDB from "@/lib/mongodb";
-import Subscriber, { SubscriberInput, ISubscriber } from "@/models/Subscriber";
+import Subscriber from "@/models/Subscriber";
 import { emailService } from "@/lib/email-service";
 
 const unsubscribeSchema = z.object({

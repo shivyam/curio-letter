@@ -4,7 +4,6 @@ import connectDB from "@/lib/mongodb";
 import Subscriber, {
   createSubscriberSchema,
   SubscriberInput,
-  ISubscriber,
 } from "@/models/Subscriber";
 
 export async function POST(request: NextRequest) {
