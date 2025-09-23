@@ -31,6 +31,15 @@ export async function POST(request: NextRequest) {
 
     const validatedData: SubscriberInput = validationResult.data;
 
+    // Check for existing subscriber
+    const existingSubscriber = await Subscriber.findOne({ email: validatedData.email.toLowerCase() });
+    if (existingSubscriber) {
+      return NextResponse.json(
+        { error: "This email is already subscribed to our newsletter." },
+        { status: 400 }
+      );
+    }
+    
     // Create new subscriber
     const newSubscriber = new Subscriber({
       email: validatedData.email.toLowerCase(),

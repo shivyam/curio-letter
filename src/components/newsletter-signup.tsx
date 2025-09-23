@@ -74,7 +74,8 @@ export function NewsletterSignup() {
         reset();
         setSelectedInterests([]);
       } else {
-        throw new Error("Failed to subscribe");
+        const errorData = await response.json();
+        console.error("Subscription error:", errorData.error);
       }
     } catch (error) {
       console.error("Subscription error:", error);
