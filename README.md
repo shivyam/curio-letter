@@ -1,4 +1,4 @@
-# Curio Letter 📧
+# CurioLetter 📧
 
 A modern newsletter application built with Next.js that sends users daily interesting facts and knowledge based on their specified interests.
 
@@ -28,22 +28,26 @@ A modern newsletter application built with Next.js that sends users daily intere
 ### Installation
 
 1. Clone the repository:
+
 ```bash
 git clone <your-repo-url>
 cd curio-letter
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Set up environment variables:
+
 ```bash
 cp .env.example .env.local
 ```
 
 4. Edit `.env.local` with your configuration:
+
 ```env
 RESEND_API_KEY=your_resend_api_key_here
 FROM_EMAIL=noreply@yourdomain.com
@@ -51,6 +55,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
 5. Run the development server:
+
 ```bash
 npm run dev
 ```
@@ -105,9 +110,11 @@ src/
 ## API Endpoints 🔌
 
 ### POST /api/subscribe
+
 Subscribe a new user to the newsletter.
 
 **Request Body:**
+
 ```json
 {
   "email": "user@example.com",
@@ -118,12 +125,15 @@ Subscribe a new user to the newsletter.
 ```
 
 ### GET /api/subscribe?email=user@example.com
+
 Get subscription details for a specific email.
 
 ### POST /api/unsubscribe
+
 Unsubscribe a user from the newsletter.
 
 **Request Body:**
+
 ```json
 {
   "email": "user@example.com"

@@ -53,7 +53,7 @@ export function NewsletterSignup() {
     const newInterests = selectedInterests.includes(interestId)
       ? selectedInterests.filter((id) => id !== interestId)
       : [...selectedInterests, interestId];
-    
+
     setSelectedInterests(newInterests);
     setValue("interests", newInterests);
   };
@@ -85,15 +85,20 @@ export function NewsletterSignup() {
 
   if (isSuccess) {
     return (
-      <div id="signup" className="bg-indigo-50 dark:bg-indigo-900/20 py-24 sm:py-32">
+      <div
+        id="signup"
+        className="bg-indigo-50 dark:bg-indigo-900/20 py-24 sm:py-32"
+      >
         <div className="mx-auto max-w-2xl px-6 lg:px-8">
           <div className="text-center">
             <CheckCircleIcon className="mx-auto h-16 w-16 text-green-500" />
             <h2 className="mt-6 text-3xl font-semibold text-gray-900 dark:text-white">
-              Welcome to Curio Letter!
+              Welcome to CurioLetter!
             </h2>
             <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-              Thank you for subscribing! You&apos;ll receive your first newsletter soon with fascinating content tailored to your interests.
+              Thank you for subscribing! You&apos;ll receive your first
+              newsletter soon with fascinating content tailored to your
+              interests.
             </p>
             <button
               onClick={() => setIsSuccess(false)}
@@ -108,7 +113,10 @@ export function NewsletterSignup() {
   }
 
   return (
-    <div id="signup" className="bg-indigo-50 dark:bg-indigo-900/20 py-24 sm:py-32">
+    <div
+      id="signup"
+      className="bg-indigo-50 dark:bg-indigo-900/20 py-24 sm:py-32"
+    >
       <div className="mx-auto max-w-2xl px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-semibold text-gray-900 dark:text-white sm:text-4xl">
@@ -123,7 +131,10 @@ export function NewsletterSignup() {
           {/* Personal Information */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
-              <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label
+                htmlFor="firstName"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >
                 First Name
               </label>
               <input
@@ -132,7 +143,8 @@ export function NewsletterSignup() {
                 id="firstName"
                 className={cn(
                   "mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm",
-                  errors.firstName && "border-red-300 focus:border-red-500 focus:ring-red-500"
+                  errors.firstName &&
+                    "border-red-300 focus:border-red-500 focus:ring-red-500"
                 )}
                 placeholder="Enter your first name"
               />
@@ -145,7 +157,10 @@ export function NewsletterSignup() {
             </div>
 
             <div>
-              <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label
+                htmlFor="lastName"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >
                 Last Name
               </label>
               <input
@@ -154,7 +169,8 @@ export function NewsletterSignup() {
                 id="lastName"
                 className={cn(
                   "mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm",
-                  errors.lastName && "border-red-300 focus:border-red-500 focus:ring-red-500"
+                  errors.lastName &&
+                    "border-red-300 focus:border-red-500 focus:ring-red-500"
                 )}
                 placeholder="Enter your last name"
               />
@@ -169,7 +185,10 @@ export function NewsletterSignup() {
 
           {/* Email */}
           <div>
-            <label htmlFor="email" className="block p-1 text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label
+              htmlFor="email"
+              className="block p-1 text-sm font-medium text-gray-700 dark:text-gray-300"
+            >
               Email Address
             </label>
             <div className="mt-1 relative rounded-md shadow-sm">
@@ -182,7 +201,8 @@ export function NewsletterSignup() {
                 id="email"
                 className={cn(
                   "block p-1 w-full pl-10 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm",
-                  errors.email && "border-red-300 focus:border-red-500 focus:ring-red-500"
+                  errors.email &&
+                    "border-red-300 focus:border-red-500 focus:ring-red-500"
                 )}
                 placeholder="you@example.com"
               />
@@ -214,7 +234,9 @@ export function NewsletterSignup() {
                   )}
                 >
                   <span className="text-2xl mb-2">{interest.emoji}</span>
-                  <span className="text-center leading-tight">{interest.label}</span>
+                  <span className="text-center leading-tight">
+                    {interest.label}
+                  </span>
                   {selectedInterests.includes(interest.id) && (
                     <CheckCircleIcon className="absolute -top-2 -right-2 h-6 w-6 text-indigo-500 bg-white dark:bg-gray-800 rounded-full" />
                   )}
@@ -249,7 +271,7 @@ export function NewsletterSignup() {
               ) : (
                 <>
                   <EnvelopeIcon className="h-4 w-4" />
-                  Subscribe to Curio Letter
+                  Subscribe to CurioLetter
                 </>
               )}
             </button>

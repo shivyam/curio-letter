@@ -60,10 +60,12 @@ export default function Dashboard() {
   const searchSubscriber = async (data: SearchForm) => {
     setIsLoading(true);
     setError(null);
-    
+
     try {
-      const response = await fetch(`/api/subscribe?email=${encodeURIComponent(data.email)}`);
-      
+      const response = await fetch(
+        `/api/subscribe?email=${encodeURIComponent(data.email)}`
+      );
+
       if (response.ok) {
         const result = await response.json();
         setSubscriber(result.subscriber);
@@ -81,9 +83,9 @@ export default function Dashboard() {
 
   const handleUnsubscribe = async () => {
     if (!subscriber) return;
-    
+
     setIsUnsubscribing(true);
-    
+
     try {
       const response = await fetch("/api/unsubscribe", {
         method: "POST",
@@ -92,7 +94,7 @@ export default function Dashboard() {
         },
         body: JSON.stringify({ email: subscriber.email }),
       });
-      
+
       if (response.ok) {
         setIsUnsubscribed(true);
       } else {
@@ -122,7 +124,8 @@ export default function Dashboard() {
                 You&apos;ve been unsubscribed
               </h1>
               <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-                We&apos;re sorry to see you go! You have been successfully unsubscribed from Curio Letter.
+                We&apos;re sorry to see you go! You have been successfully
+                unsubscribed from CurioLetter.
               </p>
               <div className="mt-8 flex justify-center gap-4">
                 <Link
@@ -156,7 +159,7 @@ export default function Dashboard() {
               Subscription Dashboard
             </h1>
             <p className="text-lg text-gray-600 dark:text-gray-300">
-              Manage your Curio Letter subscription and preferences
+              Manage your CurioLetter subscription and preferences
             </p>
             <Link
               href="/"
@@ -180,9 +183,15 @@ export default function Dashboard() {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit(searchSubscriber)} className="max-w-md mx-auto">
+              <form
+                onSubmit={handleSubmit(searchSubscriber)}
+                className="max-w-md mx-auto"
+              >
                 <div className="mb-6">
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                  >
                     Email Address
                   </label>
                   <div className="relative">
@@ -195,7 +204,8 @@ export default function Dashboard() {
                       id="email"
                       className={cn(
                         "block w-full pl-10 pr-12 py-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white",
-                        errors.email && "border-red-300 focus:border-red-500 focus:ring-red-500"
+                        errors.email &&
+                          "border-red-300 focus:border-red-500 focus:ring-red-500"
                       )}
                       placeholder="Enter your email"
                     />
@@ -267,7 +277,9 @@ export default function Dashboard() {
                     <p className="mt-1 text-lg text-gray-900 dark:text-white">
                       {subscriber.firstName} {subscriber.lastName}
                     </p>
-                    <p className="text-gray-600 dark:text-gray-300">{subscriber.email}</p>
+                    <p className="text-gray-600 dark:text-gray-300">
+                      {subscriber.email}
+                    </p>
                   </div>
                   <div>
                     <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
@@ -294,7 +306,9 @@ export default function Dashboard() {
                         key={interestId}
                         className="flex flex-col items-center p-4 bg-indigo-50 dark:bg-indigo-900/30 rounded-lg border border-indigo-200 dark:border-indigo-800"
                       >
-                        <span className="text-2xl mb-2">{interest?.emoji || "📖"}</span>
+                        <span className="text-2xl mb-2">
+                          {interest?.emoji || "📖"}
+                        </span>
                         <span className="text-sm font-medium text-center text-indigo-700 dark:text-indigo-300">
                           {interest?.label || interestId}
                         </span>
@@ -311,7 +325,8 @@ export default function Dashboard() {
                 </h2>
                 <div className="space-y-4">
                   <p className="text-gray-600 dark:text-gray-300">
-                    Need to make changes to your subscription? You can unsubscribe at any time.
+                    Need to make changes to your subscription? You can
+                    unsubscribe at any time.
                   </p>
                   <button
                     onClick={handleUnsubscribe}
@@ -329,7 +344,7 @@ export default function Dashboard() {
                         Unsubscribing...
                       </>
                     ) : (
-                      "Unsubscribe from Curio Letter"
+                      "Unsubscribe from CurioLetter"
                     )}
                   </button>
                 </div>

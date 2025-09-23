@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       {
-        message: "Successfully subscribed to Curio Letter!",
+        message: "Successfully subscribed to CurioLetter!",
         subscriber: {
           id: newSubscriber._id,
           email: newSubscriber.email,

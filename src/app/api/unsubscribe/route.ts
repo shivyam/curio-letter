@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
     console.log(`Unsubscribe request for: ${validatedData.email}`);
 
     return NextResponse.json(
-      { message: "Successfully unsubscribed from Curio Letter." },
+      { message: "Successfully unsubscribed from CurioLetter." },
       { status: 200 }
     );
   } catch (error) {

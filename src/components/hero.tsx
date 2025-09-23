@@ -26,11 +26,12 @@ export function Hero() {
         </div>
         <div className="text-center">
           <h1 className="text-balance text-5xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-7xl">
-            Curio Letter
+            CurioLetter
           </h1>
           <p className="mt-8 text-pretty text-lg font-medium text-gray-500 dark:text-gray-300 sm:text-xl/8">
-            Get daily newsletters filled with fascinating facts and knowledge tailored to your interests. 
-            From science breakthroughs to historical mysteries, expand your mind one email at a time.
+            Get daily newsletters filled with fascinating facts and knowledge
+            tailored to your interests. From science breakthroughs to historical
+            mysteries, expand your mind one email at a time.
           </p>
           <div className="mt-10 flex items-center justify-center gap-x-6">
             <a
