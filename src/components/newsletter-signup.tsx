@@ -115,7 +115,7 @@ export function NewsletterSignup() {
             Start Your Learning Journey
           </h2>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-            Join thousands of curious minds receiving daily knowledge that matters to you.
+            Join curious minds receiving daily knowledge that matters to you.
           </p>
         </div>
 
@@ -131,7 +131,7 @@ export function NewsletterSignup() {
                 type="text"
                 id="firstName"
                 className={cn(
-                  "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm",
+                  "mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm",
                   errors.firstName && "border-red-300 focus:border-red-500 focus:ring-red-500"
                 )}
                 placeholder="Enter your first name"
@@ -153,7 +153,7 @@ export function NewsletterSignup() {
                 type="text"
                 id="lastName"
                 className={cn(
-                  "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm",
+                  "mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm",
                   errors.lastName && "border-red-300 focus:border-red-500 focus:ring-red-500"
                 )}
                 placeholder="Enter your last name"
@@ -169,7 +169,7 @@ export function NewsletterSignup() {
 
           {/* Email */}
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label htmlFor="email" className="block p-1 text-sm font-medium text-gray-700 dark:text-gray-300">
               Email Address
             </label>
             <div className="mt-1 relative rounded-md shadow-sm">
@@ -181,7 +181,7 @@ export function NewsletterSignup() {
                 type="email"
                 id="email"
                 className={cn(
-                  "block w-full pl-10 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm",
+                  "block p-1 w-full pl-10 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm",
                   errors.email && "border-red-300 focus:border-red-500 focus:ring-red-500"
                 )}
                 placeholder="you@example.com"

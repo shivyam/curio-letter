@@ -32,56 +32,6 @@ export async function POST(request: NextRequest) {
 
     const validatedData: SubscriberInput = validationResult.data;
 
-    // Check if email already exists
-    const existingSubscriber = await Subscriber.findOne({
-      email: validatedData.email.toLowerCase(),
-    });
-
-    if (existingSubscriber) {
-      if (existingSubscriber.isActive) {
-        return NextResponse.json(
-          { error: "This email is already subscribed to our newsletter." },
-          { status: 400 }
-        );
-      } else {
-        // Reactivate existing subscriber with updated interests
-        existingSubscriber.isActive = true;
-        existingSubscriber.interests = validatedData.interests;
-        existingSubscriber.firstName = validatedData.firstName;
-        existingSubscriber.lastName = validatedData.lastName;
-        existingSubscriber.subscribedAt = new Date();
-
-        await existingSubscriber.save();
-
-        // Send welcome email
-        try {
-          await emailService.sendWelcomeEmail({
-            email: existingSubscriber.email,
-            firstName: existingSubscriber.firstName,
-            lastName: existingSubscriber.lastName,
-            interests: existingSubscriber.interests,
-          });
-        } catch (emailError) {
-          console.error("Failed to send welcome email:", emailError);
-        }
-
-        return NextResponse.json(
-          {
-            message:
-              "Welcome back! Your subscription has been reactivated with updated interests.",
-            subscriber: {
-              id: existingSubscriber._id,
-              email: existingSubscriber.email,
-              firstName: existingSubscriber.firstName,
-              lastName: existingSubscriber.lastName,
-              interests: existingSubscriber.interests,
-            },
-          },
-          { status: 200 }
-        );
-      }
-    }
-
     // Create new subscriber
     const newSubscriber = new Subscriber({
       email: validatedData.email.toLowerCase(),
