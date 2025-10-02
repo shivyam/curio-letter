@@ -1,6 +1,6 @@
-import nodemailer from "nodemailer";
-import { GoogleGenerativeAI } from "@google/generative-ai";
-import { SubscriberService } from "./subscriber-service";
+import nodemailer from 'nodemailer';
+import { GoogleGenerativeAI } from '@google/generative-ai';
+import { SubscriberService } from './subscriber-service';
 
 const subscriberService = new SubscriberService();
 interface Subscriber {
@@ -15,14 +15,14 @@ export class EmailService {
   private fromEmail: string;
 
   constructor() {
-    this.fromEmail = process.env.GMAIL_USER || "";
+    this.fromEmail = process.env.GMAIL_USER || '';
     this.transporter = this.createTransporter();
   }
 
   private createTransporter(): nodemailer.Transporter {
     if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
       return nodemailer.createTransport({
-        service: "gmail",
+        service: 'gmail',
         auth: {
           user: process.env.GMAIL_USER,
           pass: process.env.GMAIL_APP_PASSWORD,
@@ -32,12 +32,12 @@ export class EmailService {
 
     // Fallback to Ethereal - emails won't be delivered
     return nodemailer.createTransport({
-      host: "smtp.ethereal.email",
+      host: 'smtp.ethereal.email',
       port: 587,
       secure: false,
       auth: {
-        user: "maddison53@ethereal.email",
-        pass: "jn7jnAPss4f63QBp6D",
+        user: 'maddison53@ethereal.email',
+        pass: 'jn7jnAPss4f63QBp6D',
       },
     });
   }
@@ -50,7 +50,7 @@ export class EmailService {
       const mailOptions = {
         from: `"CurioLetter" <${this.fromEmail}>`,
         to: subscriber.email,
-        subject: "Welcome to CurioLetter! 🎉",
+        subject: 'Welcome to CurioLetter! 🎉',
         html: this.generateWelcomeEmailHTML(subscriber),
       };
 
@@ -58,16 +58,16 @@ export class EmailService {
         `Sending welcome email from ${this.fromEmail} to ${subscriber.email}`
       );
       const info = await this.transporter.sendMail(mailOptions);
-      console.log("Welcome email sent successfully:", info.messageId);
+      console.log('Welcome email sent successfully:', info.messageId);
 
       // Log preview URL for testing services like Ethereal
       if (nodemailer.getTestMessageUrl(info)) {
-        console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
+        console.log('Preview URL: %s', nodemailer.getTestMessageUrl(info));
       }
 
       return true;
     } catch (error) {
-      console.error("Error sending welcome email:", error);
+      console.error('Error sending welcome email:', error);
       return false;
     }
   }
@@ -91,16 +91,16 @@ export class EmailService {
       };
 
       const info = await this.transporter.sendMail(mailOptions);
-      console.log("Newsletter sent:", info.messageId);
+      console.log('Newsletter sent:', info.messageId);
 
       // Log preview URL for testing services like Ethereal
       if (nodemailer.getTestMessageUrl(info)) {
-        console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
+        console.log('Preview URL: %s', nodemailer.getTestMessageUrl(info));
       }
 
       return true;
     } catch (error) {
-      console.error("Error sending newsletter:", error);
+      console.error('Error sending newsletter:', error);
       return false;
     }
   }
@@ -113,21 +113,21 @@ export class EmailService {
       const mailOptions = {
         from: `"CurioLetter" <${this.fromEmail}>`,
         to: email,
-        subject: "Unsubscribed from CurioLetter",
+        subject: 'Unsubscribed from CurioLetter',
         html: this.generateUnsubscribeHTML(),
       };
 
       const info = await this.transporter.sendMail(mailOptions);
-      console.log("Unsubscribe confirmation sent:", info.messageId);
+      console.log('Unsubscribe confirmation sent:', info.messageId);
 
       // Log preview URL for testing services like Ethereal
       if (nodemailer.getTestMessageUrl(info)) {
-        console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
+        console.log('Preview URL: %s', nodemailer.getTestMessageUrl(info));
       }
 
       return true;
     } catch (error) {
-      console.error("Error sending unsubscribe confirmation:", error);
+      console.error('Error sending unsubscribe confirmation:', error);
       return false;
     }
   }
@@ -137,19 +137,19 @@ export class EmailService {
    */
   private generateWelcomeEmailHTML(subscriber: Subscriber): string {
     const interestLabels: Record<string, string> = {
-      science: "Science & Technology 🔬",
-      history: "History & Culture 📚",
-      space: "Space & Exploration 🚀",
-      world: "World Knowledge 🌍",
-      innovation: "Innovation & Ideas 💡",
-      education: "Learning & Education 🎓",
-      arts: "Arts & Creativity 🎨",
-      nature: "Nature & Environment 🌱",
+      science: 'Science & Technology 🔬',
+      history: 'History & Culture 📚',
+      space: 'Space & Exploration 🚀',
+      world: 'World Knowledge 🌍',
+      innovation: 'Innovation & Ideas 💡',
+      education: 'Learning & Education 🎓',
+      arts: 'Arts & Creativity 🎨',
+      nature: 'Nature & Environment 🌱',
     };
 
     const selectedInterests = subscriber.interests
       .map((interest) => interestLabels[interest] || interest)
-      .join(", ");
+      .join(', ');
 
     return `
       <!DOCTYPE html>
@@ -212,23 +212,24 @@ export class EmailService {
     `;
   }
 
-
   /**
    * Generate newsletter facts using Gemini API based on user's interests
    */
   async generateNewsletterFacts(subscriber: Subscriber): Promise<string[]> {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
-      console.warn("Gemini API key not set, using fallback facts");
+      console.warn('Gemini API key not set, using fallback facts');
       return this.getFallbackFacts(subscriber?.interests ?? []);
     }
 
     try {
       const genAI = new GoogleGenerativeAI(apiKey);
-      const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+      const model = genAI.getGenerativeModel({
+        model: 'gemini-2.5-flash',
+      });
 
-      console.log("Subscriber interests:", subscriber?.interests);
-      const interests = subscriber?.interests.join(", ") ?? "";
+      console.log('Subscriber interests:', subscriber?.interests);
+      const interests = subscriber?.interests.join(', ') ?? '';
 
       const prompt = `Generate 6 fascinating, concise facts (2-3 sentences each) about these topics: ${interests}. Return the facts as a string array. Don't include any numbering, bullet points.`;
 
@@ -236,7 +237,7 @@ export class EmailService {
       const response = await result.response;
       const text = response.text();
 
-      console.log("Gemini API response:", text);
+      console.log('Gemini API response:', text);
 
       // Split facts from numbered list
       const facts = text
@@ -248,7 +249,7 @@ export class EmailService {
         ? facts
         : this.getFallbackFacts(subscriber?.interests ?? []);
     } catch (error) {
-      console.error("Error generating facts with Gemini:", error);
+      console.error('Error generating facts with Gemini:', error);
       return this.getFallbackFacts(subscriber?.interests ?? []);
     }
   }
@@ -256,19 +257,19 @@ export class EmailService {
   private getFallbackFacts(interests: string[]): string[] {
     const fallbackFacts: Record<string, string[]> = {
       science: [
-        "The human brain contains approximately 86 billion neurons, each connected to thousands of others.",
-        "Light takes about 8 minutes and 20 seconds to travel from the Sun to Earth.",
-        "A single cloud can weigh more than a million pounds due to the water droplets it contains.",
+        'The human brain contains approximately 86 billion neurons, each connected to thousands of others.',
+        'Light takes about 8 minutes and 20 seconds to travel from the Sun to Earth.',
+        'A single cloud can weigh more than a million pounds due to the water droplets it contains.',
       ],
       history: [
         "The Great Wall of China isn't visible from space with the naked eye, contrary to popular belief.",
-        "Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid.",
-        "The shortest war in history lasted only 38-45 minutes between Britain and Zanzibar in 1896.",
+        'Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid.',
+        'The shortest war in history lasted only 38-45 minutes between Britain and Zanzibar in 1896.',
       ],
       space: [
-        "One day on Venus is longer than one year on Venus due to its slow rotation.",
-        "Jupiter has at least 79 known moons, with four large ones discovered by Galileo in 1610.",
-        "If you could drive a car to the Moon at highway speeds, it would take about 6 months.",
+        'One day on Venus is longer than one year on Venus due to its slow rotation.',
+        'Jupiter has at least 79 known moons, with four large ones discovered by Galileo in 1610.',
+        'If you could drive a car to the Moon at highway speeds, it would take about 6 months.',
       ],
     };
 
@@ -296,7 +297,7 @@ export class EmailService {
       </div>
     `
       )
-      .join("");
+      .join('');
 
     return `
       <!DOCTYPE html>

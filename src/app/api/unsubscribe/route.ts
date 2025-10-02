@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
-import connectDB from "@/lib/mongodb";
-import Subscriber from "@/models/Subscriber";
-import { emailService } from "@/lib/email-service";
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import connectDB from '@/lib/mongodb';
+import Subscriber from '@/models/Subscriber';
+import { emailService } from '@/lib/email-service';
 
 const unsubscribeSchema = z.object({
-  email: z.string().email("Please enter a valid email address"),
+  email: z.string().email('Please enter a valid email address'),
 });
 
 export async function POST(request: NextRequest) {
@@ -16,11 +16,13 @@ export async function POST(request: NextRequest) {
 
     const validatedData = unsubscribeSchema.parse(body);
 
-    const subscriber = await Subscriber.findOne({ email: validatedData.email });
+    const subscriber = await Subscriber.findOne({
+      email: validatedData.email,
+    });
 
     if (!subscriber) {
       return NextResponse.json(
-        { error: "Subscriber not found." },
+        { error: 'Subscriber not found.' },
         { status: 404 }
       );
     }
@@ -28,7 +30,7 @@ export async function POST(request: NextRequest) {
     emailService
       .sendUnsubscribeConfirmation(String(subscriber.email))
       .catch((err) => {
-        console.error("Failed to send unsubscribe confirmation email:", err);
+        console.error('Failed to send unsubscribe confirmation email:', err);
       });
 
     await Subscriber.deleteOne({ email: validatedData.email });
@@ -36,16 +38,16 @@ export async function POST(request: NextRequest) {
     console.log(`Unsubscribe request for: ${validatedData.email}`);
 
     return NextResponse.json(
-      { message: "Successfully unsubscribed from CurioLetter." },
+      { message: 'Successfully unsubscribed from CurioLetter.' },
       { status: 200 }
     );
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         {
-          error: "Validation failed",
+          error: 'Validation failed',
           details: error.issues.map((issue) => ({
-            field: issue.path.join("."),
+            field: issue.path.join('.'),
             message: issue.message,
           })),
         },
@@ -53,9 +55,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    console.error("Unsubscribe error:", error);
+    console.error('Unsubscribe error:', error);
     return NextResponse.json(
-      { error: "An unexpected error occurred. Please try again." },
+      { error: 'An unexpected error occurred. Please try again.' },
       { status: 500 }
     );
   }

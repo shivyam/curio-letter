@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import Link from "next/link";
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import Link from 'next/link';
 import {
   EnvelopeIcon,
   MagnifyingGlassIcon,
@@ -13,11 +13,11 @@ import {
   ArrowLeftIcon,
   UserCircleIcon,
   Cog6ToothIcon,
-} from "@heroicons/react/24/outline";
-import { cn } from "@/lib/utils";
+} from '@heroicons/react/24/outline';
+import { cn } from '@/lib/utils';
 
 const searchSchema = z.object({
-  email: z.string().email("Please enter a valid email address"),
+  email: z.string().email('Please enter a valid email address'),
 });
 
 type SearchForm = z.infer<typeof searchSchema>;
@@ -32,14 +32,14 @@ interface SubscriberData {
 }
 
 const interestLabels: Record<string, { label: string; emoji: string }> = {
-  science: { label: "Science & Technology", emoji: "🔬" },
-  history: { label: "History & Culture", emoji: "📚" },
-  space: { label: "Space & Exploration", emoji: "🚀" },
-  world: { label: "World Knowledge", emoji: "🌍" },
-  innovation: { label: "Innovation & Ideas", emoji: "💡" },
-  education: { label: "Learning & Education", emoji: "🎓" },
-  arts: { label: "Arts & Creativity", emoji: "🎨" },
-  nature: { label: "Nature & Environment", emoji: "🌱" },
+  science: { label: 'Science & Technology', emoji: '🔬' },
+  history: { label: 'History & Culture', emoji: '📚' },
+  space: { label: 'Space & Exploration', emoji: '🚀' },
+  world: { label: 'World Knowledge', emoji: '🌍' },
+  innovation: { label: 'Innovation & Ideas', emoji: '💡' },
+  education: { label: 'Learning & Education', emoji: '🎓' },
+  arts: { label: 'Arts & Creativity', emoji: '🎨' },
+  nature: { label: 'Nature & Environment', emoji: '🌱' },
 };
 
 export default function Dashboard() {
@@ -70,12 +70,12 @@ export default function Dashboard() {
         const result = await response.json();
         setSubscriber(result.subscriber);
       } else if (response.status === 404) {
-        setError("No subscription found for this email address.");
+        setError('No subscription found for this email address.');
       } else {
-        setError("An error occurred while searching for your subscription.");
+        setError('An error occurred while searching for your subscription.');
       }
     } catch (err) {
-      setError("Failed to search for subscription. Please try again.");
+      setError('Failed to search for subscription. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -87,10 +87,10 @@ export default function Dashboard() {
     setIsUnsubscribing(true);
 
     try {
-      const response = await fetch("/api/unsubscribe", {
-        method: "POST",
+      const response = await fetch('/api/unsubscribe', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({ email: subscriber.email }),
       });
@@ -98,10 +98,10 @@ export default function Dashboard() {
       if (response.ok) {
         setIsUnsubscribed(true);
       } else {
-        setError("Failed to unsubscribe. Please try again.");
+        setError('Failed to unsubscribe. Please try again.');
       }
     } catch (err) {
-      setError("Failed to unsubscribe. Please try again.");
+      setError('Failed to unsubscribe. Please try again.');
     } finally {
       setIsUnsubscribing(false);
     }
@@ -199,13 +199,13 @@ export default function Dashboard() {
                       <EnvelopeIcon className="h-5 w-5 text-gray-400" />
                     </div>
                     <input
-                      {...register("email")}
+                      {...register('email')}
                       type="email"
                       id="email"
                       className={cn(
-                        "block w-full pl-10 pr-12 py-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white",
+                        'block w-full pl-10 pr-12 py-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white',
                         errors.email &&
-                          "border-red-300 focus:border-red-500 focus:ring-red-500"
+                          'border-red-300 focus:border-red-500 focus:ring-red-500'
                       )}
                       placeholder="Enter your email"
                     />
@@ -231,10 +231,10 @@ export default function Dashboard() {
                   type="submit"
                   disabled={isLoading}
                   className={cn(
-                    "w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white transition-colors",
+                    'w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white transition-colors',
                     isLoading
-                      ? "bg-gray-400 cursor-not-allowed"
-                      : "bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                      ? 'bg-gray-400 cursor-not-allowed'
+                      : 'bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500'
                   )}
                 >
                   {isLoading ? (
@@ -307,7 +307,7 @@ export default function Dashboard() {
                         className="flex flex-col items-center p-4 bg-indigo-50 dark:bg-indigo-900/30 rounded-lg border border-indigo-200 dark:border-indigo-800"
                       >
                         <span className="text-2xl mb-2">
-                          {interest?.emoji || "📖"}
+                          {interest?.emoji || '📖'}
                         </span>
                         <span className="text-sm font-medium text-center text-indigo-700 dark:text-indigo-300">
                           {interest?.label || interestId}
@@ -332,10 +332,10 @@ export default function Dashboard() {
                     onClick={handleUnsubscribe}
                     disabled={isUnsubscribing}
                     className={cn(
-                      "inline-flex items-center gap-2 px-4 py-2 border border-red-300 dark:border-red-600 text-sm font-medium rounded-md transition-colors",
+                      'inline-flex items-center gap-2 px-4 py-2 border border-red-300 dark:border-red-600 text-sm font-medium rounded-md transition-colors',
                       isUnsubscribing
-                        ? "bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed"
-                        : "text-red-700 dark:text-red-400 bg-white dark:bg-gray-800 hover:bg-red-50 dark:hover:bg-red-900/20"
+                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
+                        : 'text-red-700 dark:text-red-400 bg-white dark:bg-gray-800 hover:bg-red-50 dark:hover:bg-red-900/20'
                     )}
                   >
                     {isUnsubscribing ? (
@@ -344,7 +344,7 @@ export default function Dashboard() {
                         Unsubscribing...
                       </>
                     ) : (
-                      "Unsubscribe from CurioLetter"
+                      'Unsubscribe from CurioLetter'
                     )}
                   </button>
                 </div>

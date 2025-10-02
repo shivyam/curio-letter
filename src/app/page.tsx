@@ -1,6 +1,6 @@
-import { NewsletterSignup } from "@/components/newsletter-signup";
-import { Hero } from "@/components/hero";
-import { Features } from "@/components/features";
+import { NewsletterSignup } from '@/components/newsletter-signup';
+import { Hero } from '@/components/hero';
+import { Features } from '@/components/features';
 
 export default function Home() {
   return (

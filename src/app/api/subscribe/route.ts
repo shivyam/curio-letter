@@ -1,10 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
-import { emailService } from "@/lib/email-service";
-import connectDB from "@/lib/mongodb";
+import { NextRequest, NextResponse } from 'next/server';
+import { emailService } from '@/lib/email-service';
+import connectDB from '@/lib/mongodb';
 import Subscriber, {
   createSubscriberSchema,
   SubscriberInput,
-} from "@/models/Subscriber";
+} from '@/models/Subscriber';
 
 export async function POST(request: NextRequest) {
   try {
@@ -19,9 +19,9 @@ export async function POST(request: NextRequest) {
     if (!validationResult.success) {
       return NextResponse.json(
         {
-          error: "Validation failed",
+          error: 'Validation failed',
           details: validationResult.error.issues.map((issue) => ({
-            field: issue.path.join("."),
+            field: issue.path.join('.'),
             message: issue.message,
           })),
         },
@@ -32,14 +32,18 @@ export async function POST(request: NextRequest) {
     const validatedData: SubscriberInput = validationResult.data;
 
     // Check for existing subscriber
-    const existingSubscriber = await Subscriber.findOne({ email: validatedData.email.toLowerCase() });
+    const existingSubscriber = await Subscriber.findOne({
+      email: validatedData.email.toLowerCase(),
+    });
     if (existingSubscriber) {
       return NextResponse.json(
-        { error: "This email is already subscribed to our newsletter." },
+        {
+          error: 'This email is already subscribed to our newsletter.',
+        },
         { status: 400 }
       );
     }
-    
+
     // Create new subscriber
     const newSubscriber = new Subscriber({
       email: validatedData.email.toLowerCase(),
@@ -61,18 +65,18 @@ export async function POST(request: NextRequest) {
         interests: newSubscriber.interests,
       });
     } catch (emailError) {
-      console.error("Failed to send welcome email:", emailError);
+      console.error('Failed to send welcome email:', emailError);
     }
 
     console.log(
       `New subscriber: ${
         newSubscriber.email
-      } with interests: ${newSubscriber.interests.join(", ")}`
+      } with interests: ${newSubscriber.interests.join(', ')}`
     );
 
     return NextResponse.json(
       {
-        message: "Successfully subscribed to CurioLetter!",
+        message: 'Successfully subscribed to CurioLetter!',
         subscriber: {
           id: newSubscriber._id,
           email: newSubscriber.email,
@@ -84,13 +88,13 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
-    console.error("Subscription error:", error);
+    console.error('Subscription error:', error);
 
     // Handle Mongoose validation errors
-    if (error instanceof Error && error.name === "ValidationError") {
+    if (error instanceof Error && error.name === 'ValidationError') {
       return NextResponse.json(
         {
-          error: "Validation failed",
+          error: 'Validation failed',
           details: error.message,
         },
         { status: 400 }
@@ -98,15 +102,17 @@ export async function POST(request: NextRequest) {
     }
 
     // Handle duplicate key errors (email already exists)
-    if (error instanceof Error && "code" in error && error.code === 11000) {
+    if (error instanceof Error && 'code' in error && error.code === 11000) {
       return NextResponse.json(
-        { error: "This email is already subscribed to our newsletter." },
+        {
+          error: 'This email is already subscribed to our newsletter.',
+        },
         { status: 400 }
       );
     }
 
     return NextResponse.json(
-      { error: "An unexpected error occurred. Please try again." },
+      { error: 'An unexpected error occurred. Please try again.' },
       { status: 500 }
     );
   }
@@ -121,7 +127,7 @@ export async function GET(request: NextRequest) {
     await connectDB();
 
     const searchParams = request.nextUrl.searchParams;
-    const email = searchParams.get("email");
+    const email = searchParams.get('email');
 
     if (email) {
       // Get specific subscriber by email
@@ -132,7 +138,7 @@ export async function GET(request: NextRequest) {
 
       if (!subscriber) {
         return NextResponse.json(
-          { error: "Subscriber not found" },
+          { error: 'Subscriber not found' },
           { status: 404 }
         );
       }
@@ -166,9 +172,9 @@ export async function GET(request: NextRequest) {
       interestDistribution: interestCounts,
     });
   } catch (error) {
-    console.error("Get subscribers error:", error);
+    console.error('Get subscribers error:', error);
     return NextResponse.json(
-      { error: "An unexpected error occurred. Please try again." },
+      { error: 'An unexpected error occurred. Please try again.' },
       { status: 500 }
     );
   }

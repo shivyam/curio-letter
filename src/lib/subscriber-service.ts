@@ -1,6 +1,5 @@
-import connectDB from "@/lib/mongodb";
-import Subscriber, {
-} from "@/models/Subscriber";
+import connectDB from '@/lib/mongodb';
+import Subscriber from '@/models/Subscriber';
 
 interface Subscriber {
   email: string;
@@ -9,17 +8,15 @@ interface Subscriber {
   interests: string[];
 }
 
-
 export class SubscriberService {
-
   constructor() {
     connectDB();
   }
 
   async getSubscriberByEmail(email: string): Promise<Subscriber | null> {
-    const subscriber = await Subscriber.findOne({ email: email.toLowerCase() });
+    const subscriber = await Subscriber.findOne({
+      email: email.toLowerCase(),
+    });
     return subscriber;
   }
-
-  
 }
