@@ -1,5 +1,8 @@
 import nodemailer from "nodemailer";
+import { GoogleGenerativeAI } from "@google/generative-ai";
+import { SubscriberService } from "./subscriber-service";
 
+const subscriberService = new SubscriberService();
 interface Subscriber {
   email: string;
   firstName: string;
@@ -17,7 +20,6 @@ export class EmailService {
   }
 
   private createTransporter(): nodemailer.Transporter {
-
     if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
       return nodemailer.createTransport({
         service: "gmail",
@@ -73,16 +75,19 @@ export class EmailService {
   /**
    * Send daily newsletter with interesting facts
    */
-  async sendDailyNewsletter(
-    subscriber: Subscriber,
-    facts: string[]
-  ): Promise<boolean> {
+  async sendDailyNewsletter(email: string): Promise<boolean> {
     try {
+      const subscriber = await subscriberService.getSubscriberByEmail(email);
+
+      if (!subscriber) {
+        throw new Error(`Subscriber with email ${email} not found`);
+      }
+
       const mailOptions = {
-        from: process.env.GMAIL_USER,
-        to: subscriber.email,
+        from: `"CurioLetter" <${this.fromEmail}>`,
+        to: email,
         subject: `Your Daily CurioLetter - ${new Date().toLocaleDateString()}`,
-        html: this.generateNewsletterHTML(subscriber, facts),
+        html: await this.generateNewsletterHTML(subscriber),
       };
 
       const info = await this.transporter.sendMail(mailOptions);
@@ -106,7 +111,7 @@ export class EmailService {
   async sendUnsubscribeConfirmation(email: string): Promise<boolean> {
     try {
       const mailOptions = {
-        from: process.env.GMAIL_USER,
+        from: `"CurioLetter" <${this.fromEmail}>`,
         to: email,
         subject: "Unsubscribed from CurioLetter",
         html: this.generateUnsubscribeHTML(),
@@ -198,8 +203,8 @@ export class EmailService {
           <div style="border-top: 1px solid #eee; padding-top: 20px; margin-top: 30px; text-align: center; color: #666; font-size: 12px;">
             <p>© 2025 CurioLetter. All rights reserved.</p>
             <p>
-              <a href="#" style="color: #667eea; text-decoration: none;">Unsubscribe</a> | 
-              <a href="#" style="color: #667eea; text-decoration: none;">Update Preferences</a>
+              <a href="https://curio-letter.vercel.app/dashboard" style="color: #667eea; text-decoration: none;">Unsubscribe</a> | 
+              <a href="https://curio-letter.vercel.app/dashboard" style="color: #667eea; text-decoration: none;">Update Preferences</a>
             </p>
           </div>
         </body>
@@ -207,14 +212,82 @@ export class EmailService {
     `;
   }
 
+
   /**
-   * Generate HTML for daily newsletter
+   * Generate newsletter facts using Gemini API based on user's interests
    */
-  private generateNewsletterHTML(
-    subscriber: Subscriber,
-    facts: string[]
-  ): string {
-    const factsHTML = facts
+  async generateNewsletterFacts(subscriber: Subscriber): Promise<string[]> {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      console.warn("Gemini API key not set, using fallback facts");
+      return this.getFallbackFacts(subscriber?.interests ?? []);
+    }
+
+    try {
+      const genAI = new GoogleGenerativeAI(apiKey);
+      const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+
+      console.log("Subscriber interests:", subscriber?.interests);
+      const interests = subscriber?.interests.join(", ") ?? "";
+
+      const prompt = `Generate 6 fascinating, concise facts (2-3 sentences each) about these topics: ${interests}. Return the facts as a string array. Don't include any numbering, bullet points.`;
+
+      const result = await model.generateContent(prompt);
+      const response = await result.response;
+      const text = response.text();
+
+      console.log("Gemini API response:", text);
+
+      // Split facts from numbered list
+      const facts = text
+        .split(/\n\d+\.\s+/)
+        .map((f) => f.trim())
+        .filter((f) => f.length > 0 && !f.match(/^\d+\./));
+
+      return facts.length > 0
+        ? facts
+        : this.getFallbackFacts(subscriber?.interests ?? []);
+    } catch (error) {
+      console.error("Error generating facts with Gemini:", error);
+      return this.getFallbackFacts(subscriber?.interests ?? []);
+    }
+  }
+
+  private getFallbackFacts(interests: string[]): string[] {
+    const fallbackFacts: Record<string, string[]> = {
+      science: [
+        "The human brain contains approximately 86 billion neurons, each connected to thousands of others.",
+        "Light takes about 8 minutes and 20 seconds to travel from the Sun to Earth.",
+        "A single cloud can weigh more than a million pounds due to the water droplets it contains.",
+      ],
+      history: [
+        "The Great Wall of China isn't visible from space with the naked eye, contrary to popular belief.",
+        "Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid.",
+        "The shortest war in history lasted only 38-45 minutes between Britain and Zanzibar in 1896.",
+      ],
+      space: [
+        "One day on Venus is longer than one year on Venus due to its slow rotation.",
+        "Jupiter has at least 79 known moons, with four large ones discovered by Galileo in 1610.",
+        "If you could drive a car to the Moon at highway speeds, it would take about 6 months.",
+      ],
+    };
+
+    const selectedFacts: string[] = [];
+    interests.forEach((interest) => {
+      if (fallbackFacts[interest]) {
+        selectedFacts.push(...fallbackFacts[interest]);
+      }
+    });
+
+    return selectedFacts.length > 0
+      ? selectedFacts.slice(0, 3)
+      : fallbackFacts.science;
+  }
+
+  private async generateNewsletterHTML(
+    subscriber: Subscriber
+  ): Promise<string> {
+    const factsHTML = (await this.generateNewsletterFacts(subscriber))
       .map(
         (fact, index) => `
       <div style="margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #667eea;">
